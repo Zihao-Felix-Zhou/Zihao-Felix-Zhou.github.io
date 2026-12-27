@@ -82,6 +82,82 @@ body {
   font-size: 35px;
 }
 
+/* Education */
+.education-row {
+  display: grid;
+  grid-template-columns: 210px 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+.education-row + .education-row {
+  border-top: 1px solid var(--border-color);
+}
+
+.education-row img {
+  width: 100%;
+}
+
+.education-row .scut-logo {
+  /* The university provides a white wordmark for dark backgrounds. */
+  filter: brightness(0) saturate(100%) invert(20%) sepia(40%) saturate(1700%) hue-rotate(175deg);
+}
+
+.education .education-row h2 {
+  margin: 0 0 3px;
+  font-size: 21px;
+  font-weight: normal;
+}
+
+.education-row a {
+  text-decoration: none;
+}
+
+.education-row a:hover {
+  text-decoration: underline;
+}
+
+.education-meta {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .education-row {
+    grid-template-columns: 165px 1fr;
+    gap: 6px 22px;
+  }
+
+  .education-row img {
+    grid-row: span 2;
+  }
+
+  .education-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .education-row {
+    grid-template-columns: 1fr;
+    font-size: 16px;
+  }
+
+  .education-row img {
+    width: 175px;
+  }
+
+  .education .education-row h2 {
+    font-size: 19px;
+  }
+}
+
 .news {
   --news-bg: #f1f7ff;
   margin: 28px 0;
