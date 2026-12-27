@@ -85,7 +85,7 @@ body {
 /* Education */
 .education-row {
   display: grid;
-  grid-template-columns: 210px 1fr auto;
+  grid-template-columns: 84px 1fr auto;
   align-items: center;
   gap: 32px;
   padding: 20px 0;
@@ -98,12 +98,30 @@ body {
   border-top: 1px solid var(--border-color);
 }
 
-.education-row img {
+/* Only show the emblem at the left of each university logo. */
+.crest {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
   width: 100%;
+  aspect-ratio: 1;
 }
 
-.education-row .scut-logo {
-  /* The university provides a white wordmark for dark backgrounds. */
+.crest img {
+  grid-area: 1 / 1;
+  justify-self: start;
+  max-width: none;
+}
+
+.hku-crest img {
+  height: 99%;
+}
+
+.scut-crest img {
+  height: 171%;
+  transform: translateX(-0.7%);
+  /* Tint the white emblem for the light background. */
   filter: brightness(0) saturate(100%) invert(20%) sepia(40%) saturate(1700%) hue-rotate(175deg);
 }
 
@@ -127,11 +145,11 @@ body {
 
 @media (max-width: 900px) {
   .education-row {
-    grid-template-columns: 165px 1fr;
+    grid-template-columns: 80px 1fr;
     gap: 6px 22px;
   }
 
-  .education-row img {
+  .crest {
     grid-row: span 2;
   }
 
@@ -149,8 +167,9 @@ body {
     font-size: 16px;
   }
 
-  .education-row img {
-    width: 175px;
+  .crest {
+    width: 64px;
+    grid-row: auto;
   }
 
   .education .education-row h2 {
